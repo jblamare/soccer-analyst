@@ -1,0 +1,44 @@
+[project]
+name = "soccer-analyst"
+version = "0.1.0"
+description = "Hypothesis-driven soccer tactical analyst agent backed by two-tier Understat and StatsBomb Open Data cached in local DuckDB."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "duckdb>=1.2",
+    "google-genai>=1.0.0",
+    "langgraph>=0.3",
+    "matplotlib>=3.9",
+    "mplsoccer>=1.4",
+    "pandas>=2.2",
+    "pyarrow>=18.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "rich>=13.7",
+    "soccerdata>=1.8",
+    "statsbombpy>=1.14",
+    "typer>=0.12",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+soccer-analyst = "soccer_analyst.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/soccer_analyst"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
